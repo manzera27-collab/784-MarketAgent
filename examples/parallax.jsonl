@@ -1,0 +1,4 @@
+{"schema": 2, "symbol": "DEMO:EURUSD", "timeframe": "15", "trade_id": 1735776000000, "bar_close_time": 1735776900000, "price": 1.08, "units": 1, "event": "ENTRY_LONG", "side": "LONG", "action": "OPEN"}
+{"schema": 2, "symbol": "DEMO:EURUSD", "timeframe": "15", "trade_id": 1735776000000, "bar_close_time": 1735785900000, "price": 1.079, "units": 1, "event": "EXIT_LONG", "side": "LONG", "action": "CLOSE", "reason": "HTF", "net_pips": -11}
+{"schema": 2, "symbol": "DEMO:EURUSD", "timeframe": "15", "trade_id": 1735785000000, "bar_close_time": 1735785900000, "price": 1.079, "units": 1, "event": "ENTRY_SHORT", "side": "SHORT", "action": "OPEN"}
+{"schema": 2, "symbol": "DEMO:EURUSD", "timeframe": "15", "trade_id": 1735785000000, "bar_close_time": 1735788600000, "price": 1.0783, "units": 1, "event": "EXIT_SHORT", "side": "SHORT", "action": "CLOSE", "reason": "SWEEP", "net_pips": 6}

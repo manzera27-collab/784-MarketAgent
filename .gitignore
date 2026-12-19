@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pine
+*.zip
+*.csv
+*.log
+*.jsonl
+!examples/parallax.jsonl
+!examples/orbital.jsonl
+.env*
+private/
+!examples/lens.csv

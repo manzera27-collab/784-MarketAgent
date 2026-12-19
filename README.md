@@ -1,2 +1,60 @@
-# 784-MarketAgent
-Cross-Market Analysis Framework for Forex and Crypto
+# 784 MarketAgent
+
+**Cross-Market Analysis Framework for Forex and Crypto**
+
+**What did your trading filter skip?** Explore two 15-minute indicators, follow the decisions behind their alerts and check the arithmetic on a local event log.
+
+[Download the interactive demo and tools (.zip)](https://github.com/manzera27-collab/784-MarketAgent/archive/refs/heads/main.zip) · [Decision logic](docs/method.md) · [Data guide](docs/data.md) · [Русский](docs/ru.md)
+
+![PARALLAX and the decision to skip a synthetic EUR/USD setup](assets/parallax.png)
+
+## Run the experiment
+
+Download the ZIP above, extract it, then open **index.html** in your browser. The walkthrough works offline in English and Russian. Switch one condition, make your call, then select **Reveal outcome**. Try both price paths.
+
+| Indicator | Question | What changes |
+| --- | --- | --- |
+| **PARALLAX · Edition 01 · v1.0.3** | Would the same EUR/USD setup survive a session volatility check? | Switch volatility above or within the limit. Compare Original with Session ATR in Lens. |
+| **ORBITAL Crypto · 1.1** | Can a short fail even when H1 and M15 agree? | Move the prior daily close across its EMA while keeping the intraday chart fixed. |
+
+The examples use constructed prices and preset conditions. The private Pine Script v6 indicators generate the actual signals. This repository contains the walkthrough, two independent accounting tools and synthetic fixtures. It makes no historical performance claim.
+
+## Count the cost of a veto
+
+Suppose a filter skips two entries. One would have lost 11 pips and the other would have earned 9. Reporting just the avoided loss overstates the benefit. The difference on these two examples is **+2 pips**. A third skipped winner of 3 pips would reverse that conclusion.
+
+Reproduce the first calculation with Python 3.10+ and the standard library.
+
+```sh
+python3 lens.py examples/lens.csv
+```
+
+The example has five completed reference cycles. The other three have zero contribution. Original totals −1 pip and Session ATR totals +1 pip. The comparison uses the same reference cycles throughout.
+
+## Check a signal journal
+
+Rebuild the result of each completed position from Extended alerts. Verify the order of exits and entries, match adds to their original ticket, then increase the assumed round-trip cost per unit.
+
+```sh
+python3 audit.py parallax examples/parallax.jsonl --cost 1 --extra 0.5
+python3 audit.py orbital examples/orbital.jsonl --cost 0.10 --extra 0.05
+python3 -m unittest -v
+```
+
+The audit checks recorded events. It cannot infer missing entire trades or reconstruct signals from candles. Keep personal logs outside this repository. [Input formats and limitations](docs/data.md)
+
+<details>
+<summary>Explore ORBITAL Crypto and the daily short filter</summary>
+
+![ORBITAL Crypto, one hypothetical accepted short with a falling price path](assets/orbital.png)
+
+Switch to the rising path to see the losing case. A rejected short has no actual journal entry. Its hypothetical result is shown only in the walkthrough.
+</details>
+
+## Research questions
+
+- Does the session filter still help when the largest avoided losses are removed?
+- How often does the daily trend condition reject a valid short candidate? Answering this requires a separate candidate log.
+- What share of the result comes from extra exposure after an add?
+
+See the [comparison protocol](docs/method.md#comparison-protocol). Both indicators have optional close-based stops, disabled by default. Adds can increase losses. The tools work offline and place no orders.
