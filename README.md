@@ -2,15 +2,21 @@
 
 **Cross-Market Analysis Framework for Forex and Crypto**
 
+**[Open PARALLAX · EUR/USD](https://marketagent-784.muving.chatgpt.site/#en)**  ·  **[Open ORBITAL Crypto](https://marketagent-784.muving.chatgpt.site/#en-orbital)**  ·  **[Демо на русском](https://marketagent-784.muving.chatgpt.site/#ru)**
+
+The interactive examples run in your browser without a download or sign-in. Prices and signals are illustrative.
+
 **What did your trading filter skip?** Explore two 15-minute indicators, follow the decisions behind their alerts and check the arithmetic on a local event log.
 
-[Download the interactive demo and tools (.zip)](https://github.com/manzera27-collab/784-MarketAgent/archive/refs/heads/main.zip) · [Decision logic](docs/method.md) · [Data guide](docs/data.md) · [Русский](docs/ru.md)
+[Offline demo and tools (.zip)](https://github.com/manzera27-collab/784-MarketAgent/archive/refs/heads/main.zip) · [Decision logic](docs/method.md) · [Data guide](docs/data.md) · [Русский](docs/ru.md)
 
-![PARALLAX and the decision to skip a synthetic EUR/USD setup](assets/parallax.png)
+[![Try PARALLAX on a synthetic EUR/USD setup](assets/parallax.png)](https://marketagent-784.muving.chatgpt.site/#en)
 
 ## Run the experiment
 
-Download the ZIP above, extract it, then open **index.html** in your browser. The walkthrough works offline in English and Russian. Switch one condition, make your call, then select **Reveal outcome**. Try both price paths.
+Open either example above. Switch one condition, make your call, then select **Reveal outcome**. Try both price paths.
+
+For offline use, extract the ZIP and open **index.html** in a browser. Use the language button to switch between English and Russian.
 
 | Indicator | Question | What changes |
 | --- | --- | --- |
